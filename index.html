@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Tic Tac Toe, Snake &amp; Tank</title>
+<meta name="description" content="Privacy policy for the Android app Tic Tac Toe, Snake &amp; Tank (com.aectann.tictactoe). English and Ukrainian.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --paper:     #FBFBF9;
+    --surface:   #FFFFFF;
+    --surface-2: #F0F1EE;
+    --ink:       #16191A;
+    --ink-2:     #4E5658;
+    --ink-3:     #798285;
+    --rule:      #DEE1DE;
+    --rule-soft: #EAEDEA;
+    --accent:    #14585F;
+    --accent-bg: #E4EFEF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:     #101314;
+      --surface:   #171B1C;
+      --surface-2: #1E2324;
+      --ink:       #E7ECEB;
+      --ink-2:     #A2AFB0;
+      --ink-3:     #7C8A8C;
+      --rule:      #29302F;
+      --rule-soft: #212827;
+      --accent:    #6FBEC4;
+      --accent-bg: #16292B;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 20px;
+  }
+  .topbar-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: var(--ink);
+  }
+  .brand span { display: block; font-weight: 400; font-size: 12px; color: var(--ink-3); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+
+  .langswitch { display: flex; gap: 0; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .langswitch button {
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 14px;
+    background: var(--surface);
+    color: var(--ink-2);
+    border: 0;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .langswitch button + button { border-left: 1px solid var(--rule); }
+  .langswitch button:hover { background: var(--surface-2); color: var(--ink); }
+  .langswitch button[aria-pressed="true"] { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+  .langswitch button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  main { max-width: 780px; margin: 0 auto; padding: 48px 20px 96px; }
+
+  [data-lang="uk"] { display: none; }
+  html.lang-uk [data-lang="uk"] { display: block; }
+  html.lang-uk [data-lang="en"] { display: none; }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", "Liberation Serif", serif;
+    font-size: clamp(28px, 5vw, 38px);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    margin: 0 0 8px;
+  }
+  .subtitle { color: var(--ink-2); font-size: 17px; margin: 0 0 6px; }
+  .updated { color: var(--ink-3); font-size: 14px; margin: 0 0 34px; }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", "Liberation Serif", serif;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 52px 0 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 16px; font-weight: 600; margin: 28px 0 8px; }
+
+  p { margin: 0 0 15px; }
+  ul, ol { margin: 0 0 15px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  li > ul, li > ol { margin-top: 8px; }
+
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+  code {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+    font-size: .88em;
+    background: var(--surface-2);
+    padding: .1em .35em;
+    border-radius: 3px;
+    word-break: break-word;
+  }
+
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin-bottom: 8px;
+  }
+  .toc p { font-size: 13px; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-3); margin: 0 0 10px; font-weight: 600; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 15px; }
+  .toc li { margin-bottom: 5px; }
+  .toc a { text-decoration: none; color: var(--ink-2); }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+
+  .callout {
+    background: var(--accent-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    padding: 14px 18px;
+    margin: 0 0 20px;
+    font-size: 15.5px;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; margin: 0 0 18px; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14.5px; background: var(--surface); }
+  th {
+    text-align: left;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    color: var(--ink-3);
+    background: var(--surface-2);
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 600;
+  }
+  td { padding: 13px 14px; border-bottom: 1px solid var(--rule-soft); vertical-align: top; color: var(--ink-2); line-height: 1.5; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { color: var(--ink); font-weight: 600; }
+
+  footer {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+    font-size: 13.5px;
+    color: var(--ink-3);
+  }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Tic Tac Toe, Snake &amp; Tank<span>com.aectann.tictactoe</span></div>
+    <div class="langswitch" role="group" aria-label="Language / Мова">
+      <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-set-lang="uk" aria-pressed="false">Українська</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ==================== ENGLISH ==================== -->
+<div data-lang="en">
+
+  <h1>Privacy Policy</h1>
+  <p class="subtitle">For the Android application <strong>Tic Tac Toe, Snake &amp; Tank</strong> (<code>com.aectann.tictactoe</code>), distributed on Google Play.</p>
+  <p class="updated">Last updated: 30 August 2026</p>
+
+  <div class="callout">
+    <p>Short version: the app has no accounts and never asks for your name, email, or phone number. It does collect an advertising identifier and usage data, because it is funded by ads. Everything collected is listed in section 2.</p>
+  </div>
+
+  <div class="toc">
+    <p>Contents</p>
+    <ol>
+      <li><a href="#en-who">Who we are</a></li>
+      <li><a href="#en-collect">What we collect and why</a></li>
+      <li><a href="#en-local">What stays on your device</a></li>
+      <li><a href="#en-third">Third-party services</a></li>
+      <li><a href="#en-ads">Advertising and your choices</a></li>
+      <li><a href="#en-legal">Legal bases (EEA / UK)</a></li>
+      <li><a href="#en-retention">How long we keep data</a></li>
+      <li><a href="#en-rights">Your rights and how to delete your data</a></li>
+      <li><a href="#en-children">Children</a></li>
+      <li><a href="#en-security">Security</a></li>
+      <li><a href="#en-changes">Changes to this policy</a></li>
+      <li><a href="#en-contact">Contact</a></li>
+    </ol>
+  </div>
+
+  <h2 id="en-who">1. Who we are</h2>
+  <p>Tic Tac Toe, Snake &amp; Tank is developed and published by an independent developer based in Ukraine. In this policy, "we", "us" and "the app" refer to that developer and this application. You can reach us at <a href="mailto:aectann101@gmail.com">aectann101@gmail.com</a>.</p>
+  <p>This policy applies only to this Android application. It does not cover any other app or website.</p>
+
+  <h2 id="en-collect">2. What we collect and why</h2>
+  <p>The app has no registration, no login, and no user profile. We never ask for your name, email address, phone number, contacts, photos, or payment details.</p>
+  <p>We do collect the following. "Shared with" means the data leaves our control and is used by another company for its own purposes.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Data</th><th>What exactly</th><th>Why</th><th>Shared with</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Device and other identifiers</td>
+          <td>Google Advertising ID; a Firebase installation identifier; a Crashlytics installation identifier; and a random identifier the app generates on your device the first time you play, used to store your game statistics.</td>
+          <td>To show and measure ads, analyse how the app is used, detect invalid ad traffic, and keep your statistics attached to your installation.</td>
+          <td>Google and Google's advertising partners</td>
+        </tr>
+        <tr>
+          <td>App interactions</td>
+          <td>Which screens you open, session starts, and ad impressions and clicks.</td>
+          <td>Usage analytics and ad measurement.</td>
+          <td>Google</td>
+        </tr>
+        <tr>
+          <td>In-app search history</td>
+          <td>The words you type into the image search after winning a game.</td>
+          <td>Sent to Unsplash so it can return a matching photograph.</td>
+          <td>Unsplash</td>
+        </tr>
+        <tr>
+          <td>Other in-app actions</td>
+          <td>Game statistics: games played, wins, draws, snake score, and how many images you have searched for.</td>
+          <td>So your statistics are preserved and can be shown on the statistics screen.</td>
+          <td>Not shared — stored in our own database</td>
+        </tr>
+        <tr>
+          <td>Crash logs</td>
+          <td>Stack traces and the technical state of the app at the moment it crashed.</td>
+          <td>To find and fix defects.</td>
+          <td>Not shared — processed on our behalf</td>
+        </tr>
+        <tr>
+          <td>Diagnostics</td>
+          <td>Technical performance and stability data.</td>
+          <td>To keep the app working on a wide range of devices.</td>
+          <td>Not shared — processed on our behalf</td>
+        </tr>
+        <tr>
+          <td>Approximate location</td>
+          <td>Your country, region, or city, derived from your IP address. This is <em>not</em> GPS: the app requests no location permission and cannot read your precise position.</td>
+          <td>Regional ad targeting and regional analytics.</td>
+          <td>Google and Google's advertising partners</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>This list matches the Data safety section on our Google Play store page. If you find a discrepancy, please tell us.</p>
+
+  <h2 id="en-local">3. What stays on your device</h2>
+  <p>Some things the app handles never leave your phone and are therefore not "collected" in any sense:</p>
+  <ul>
+    <li><strong>Photographs you save.</strong> Images found through the search are written to your device gallery. We never upload, read, index, or transmit them.</li>
+    <li><strong>Your settings.</strong> Interface language, difficulty level, board size, token balance, and which tips you have dismissed are stored in the app's local storage.</li>
+    <li><strong>Your gameplay.</strong> The games themselves run entirely offline. Only the aggregate statistics described in section 2 are sent anywhere.</li>
+  </ul>
+  <p>The app requests no access to your contacts, messages, calendar, microphone, camera, call logs, or precise location.</p>
+
+  <h2 id="en-third">4. Third-party services</h2>
+  <p>The app relies on the following external services. Each has its own privacy policy, which governs what that company does with the data it receives.</p>
+  <ul>
+    <li><strong>Google AdMob</strong> — displays the banner and full-screen ads that fund the app. Google acts as an independent controller of the advertising data it receives. See <a href="https://policies.google.com/technologies/ads" rel="noopener">How Google uses advertising data</a> and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</li>
+    <li><strong>Google Analytics for Firebase</strong> — usage analytics. See <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase privacy and security</a>.</li>
+    <li><strong>Firebase Crashlytics</strong> — crash reporting, processed on our behalf.</li>
+    <li><strong>Firebase Realtime Database</strong> — stores the game statistics described in section 2, processed on our behalf.</li>
+    <li><strong>Unsplash</strong> — the image search. Your search terms and your IP address reach Unsplash. See the <a href="https://unsplash.com/privacy" rel="noopener">Unsplash Privacy Policy</a>.</li>
+  </ul>
+  <p>We do not sell your data, and we do not share it with anyone beyond the services listed above.</p>
+
+  <h2 id="en-ads">5. Advertising and your choices</h2>
+  <p>The app is free and is funded entirely by advertising. There are no in-app purchases and no subscriptions. Tokens are earned by playing and cannot be bought.</p>
+  <p>You can limit advertising tracking at any time from your device, without uninstalling the app:</p>
+  <ul>
+    <li><strong>Delete or reset your advertising ID.</strong> On most devices: <em>Settings → Privacy → Ads</em> (or <em>Settings → Google → Ads</em>). Deleting the ID stops apps from receiving it; resetting it breaks the link to your previous activity.</li>
+    <li><strong>Opt out of ad personalisation</strong> in the same screen. You will still see ads, but they will not be selected based on your interests.</li>
+  </ul>
+
+  <!--
+    UMP CONSENT PARAGRAPH — DO NOT UNCOMMENT UNTIL THE CONSENT FLOW SHIPS IN THE APP.
+    Once Google's User Messaging Platform is integrated and a consent form is published
+    in AdMob, remove these comment markers so the paragraph below goes live.
+
+  <p>If you are in the European Economic Area, the United Kingdom, or Switzerland, the app shows a consent form the first time you open it, asking whether you agree to the use of your data for personalised advertising. You can reopen that form and change your answer at any time from <em>Settings → Privacy options</em> inside the app.</p>
+  -->
+
+  <h2 id="en-legal">6. Legal bases (EEA / UK)</h2>
+  <p>If you are in the European Economic Area or the United Kingdom, we rely on the following legal bases under the GDPR and the UK GDPR:</p>
+  <ul>
+    <li><strong>Consent</strong> — for advertising identifiers and personalised advertising, where consent is required.</li>
+    <li><strong>Legitimate interests</strong> — for crash reporting, security, fraud and invalid-traffic detection, and basic analytics needed to keep the app functioning and improving.</li>
+    <li><strong>Performance of a service you requested</strong> — for sending your search term to Unsplash when you actively search for an image.</li>
+  </ul>
+
+  <h2 id="en-retention">7. How long we keep data</h2>
+  <ul>
+    <li><strong>Game statistics</strong> in our database are kept until you ask us to delete them, or until the database entry is removed.</li>
+    <li><strong>Crash reports</strong> are retained by Firebase Crashlytics for 90 days, which is Google's standard retention period.</li>
+    <li><strong>Analytics data</strong> is retained according to the retention period configured for this project in Firebase, after which Google deletes it.</li>
+    <li><strong>Advertising data</strong> is retained by Google according to its own policies, which are described in the links in section 4.</li>
+    <li><strong>Search terms</strong> are not stored by us at all. They are sent to Unsplash and handled under Unsplash's policy.</li>
+  </ul>
+
+  <h2 id="en-rights">8. Your rights and how to delete your data</h2>
+  <p>Because the app has no accounts, we hold no information that identifies you personally. Your game statistics are stored under the random identifier described in section 2.</p>
+  <p><strong>To remove that identifier from your device</strong>, clear the app's storage (<em>Settings → Apps → Tic Tac Toe, Snake &amp; Tank → Storage → Clear data</em>) or uninstall the app. A new random identifier is generated the next time you play.</p>
+  <p><strong>To have the stored copy deleted from our database as well</strong>, email us at <a href="mailto:aectann101@gmail.com">aectann101@gmail.com</a> and we will remove it.</p>
+  <p>Depending on where you live, you may have the right to access, correct, delete, restrict, or object to our processing of your data, and to receive a copy of it in a portable format. If you are in the EEA or the UK, you also have the right to complain to your national data protection authority. If you are a California resident, you have the right to know what is collected, to request deletion, and to opt out of the sharing of personal information for cross-context behavioural advertising — the device settings in section 5 are the fastest way to exercise that last one.</p>
+  <p>To exercise any of these rights, contact us at the address above. We will respond within 30 days.</p>
+
+  <h2 id="en-children">9. Children</h2>
+  <p>The app is not directed to children under 13, and in the European Economic Area not to children under 16. We do not knowingly collect data from them. If you believe a child has used the app and you would like the associated data removed, contact us and we will delete it.</p>
+
+  <h2 id="en-security">10. Security</h2>
+  <p>All data leaving the app travels over encrypted connections (HTTPS/TLS). Access to our Firebase project is restricted to the developer. No method of transmission or storage is completely secure, but we do not hold names, email addresses, passwords, or payment details, which materially limits what a breach could expose.</p>
+
+  <h2 id="en-changes">11. Changes to this policy</h2>
+  <p>We may update this policy when the app changes — for example, if a new service is integrated. The date at the top always reflects the current version. Material changes will also be reflected in the Data safety section of the Google Play listing.</p>
+
+  <h2 id="en-contact">12. Contact</h2>
+  <p>Questions, requests, or corrections: <a href="mailto:aectann101@gmail.com">aectann101@gmail.com</a></p>
+</div>
+
+<!-- ==================== УКРАЇНСЬКА ==================== -->
+<div data-lang="uk" lang="uk">
+
+  <h1>Політика конфіденційності</h1>
+  <p class="subtitle">Для Android-додатка <strong>Tic Tac Toe, Snake &amp; Tank</strong> (<code>com.aectann.tictactoe</code>), що поширюється через Google Play.</p>
+  <p class="updated">Востаннє оновлено: 30 серпня 2026 року</p>
+
+  <div class="callout">
+    <p>Коротко: у додатку немає акаунтів, і він ніколи не запитує ваше ім'я, електронну пошту чи номер телефону. Але він збирає рекламний ідентифікатор і дані про використання, бо існує за рахунок реклами. Повний перелік — у розділі 2.</p>
+  </div>
+
+  <div class="toc">
+    <p>Зміст</p>
+    <ol>
+      <li><a href="#uk-who">Хто ми</a></li>
+      <li><a href="#uk-collect">Що ми збираємо і навіщо</a></li>
+      <li><a href="#uk-local">Що залишається на вашому пристрої</a></li>
+      <li><a href="#uk-third">Сторонні сервіси</a></li>
+      <li><a href="#uk-ads">Реклама і ваш вибір</a></li>
+      <li><a href="#uk-legal">Правові підстави (ЄЕЗ / Велика Британія)</a></li>
+      <li><a href="#uk-retention">Скільки ми зберігаємо дані</a></li>
+      <li><a href="#uk-rights">Ваші права і як видалити дані</a></li>
+      <li><a href="#uk-children">Діти</a></li>
+      <li><a href="#uk-security">Безпека</a></li>
+      <li><a href="#uk-changes">Зміни в цій політиці</a></li>
+      <li><a href="#uk-contact">Контакти</a></li>
+    </ol>
+  </div>
+
+  <h2 id="uk-who">1. Хто ми</h2>
+  <p>Tic Tac Toe, Snake &amp; Tank розробляє та публікує незалежний розробник з України. У цій політиці «ми» і «додаток» означають цього розробника та цей застосунок. Зв'язатися з нами можна за адресою <a href="mailto:aectann101@gmail.com">aectann101@gmail.com</a>.</p>
+  <p>Ця політика стосується лише цього Android-додатка. Вона не поширюється на інші додатки чи вебсайти.</p>
+
+  <h2 id="uk-collect">2. Що ми збираємо і навіщо</h2>
+  <p>У додатку немає реєстрації, входу й профілю користувача. Ми ніколи не запитуємо ваше ім'я, електронну пошту, номер телефону, контакти, фотографії чи платіжні дані.</p>
+  <p>Ми збираємо перелічене нижче. «Передається» означає, що дані виходять з-під нашого контролю і використовуються іншою компанією у власних цілях.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Дані</th><th>Що саме</th><th>Навіщо</th><th>Передається</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ідентифікатори пристрою та інші</td>
+          <td>Рекламний ідентифікатор Google; ідентифікатор інсталяції Firebase; ідентифікатор інсталяції Crashlytics; а також випадковий ідентифікатор, який додаток створює на вашому пристрої під час першої гри, щоб зберігати вашу статистику.</td>
+          <td>Щоб показувати й вимірювати рекламу, аналізувати використання додатка, виявляти недійсний рекламний трафік і зберігати вашу статистику прив'язаною до вашої інсталяції.</td>
+          <td>Google і рекламні партнери Google</td>
+        </tr>
+        <tr>
+          <td>Взаємодія з додатком</td>
+          <td>Які екрани ви відкриваєте, початок сеансів, покази й натискання реклами.</td>
+          <td>Аналітика використання та вимірювання реклами.</td>
+          <td>Google</td>
+        </tr>
+        <tr>
+          <td>Історія пошуку в додатку</td>
+          <td>Слова, які ви вводите в пошук зображень після перемоги в грі.</td>
+          <td>Надсилаються до Unsplash, щоб той повернув відповідну світлину.</td>
+          <td>Unsplash</td>
+        </tr>
+        <tr>
+          <td>Інші дії в додатку</td>
+          <td>Ігрова статистика: зіграні партії, перемоги, нічиї, рахунок у змійці та кількість знайдених зображень.</td>
+          <td>Щоб ваша статистика зберігалася й показувалася на екрані статистики.</td>
+          <td>Не передається — зберігається в нашій власній базі</td>
+        </tr>
+        <tr>
+          <td>Журнали збоїв</td>
+          <td>Стеки викликів і технічний стан додатка в момент збою.</td>
+          <td>Щоб знаходити й виправляти дефекти.</td>
+          <td>Не передається — обробляється за нашим дорученням</td>
+        </tr>
+        <tr>
+          <td>Діагностика</td>
+          <td>Технічні дані про продуктивність і стабільність.</td>
+          <td>Щоб додаток працював на широкому колі пристроїв.</td>
+          <td>Не передається — обробляється за нашим дорученням</td>
+        </tr>
+        <tr>
+          <td>Приблизне місцеположення</td>
+          <td>Ваша країна, регіон або місто, визначені за IP-адресою. Це <em>не</em> GPS: додаток не запитує дозволу на геолокацію й не може дізнатися ваше точне положення.</td>
+          <td>Регіональне націлювання реклами та регіональна аналітика.</td>
+          <td>Google і рекламні партнери Google</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Цей перелік збігається з розділом «Безпека даних» на нашій сторінці в Google Play. Якщо ви помітили розбіжність — напишіть нам.</p>
+
+  <h2 id="uk-local">3. Що залишається на вашому пристрої</h2>
+  <p>Дещо з того, з чим працює додаток, ніколи не залишає ваш телефон, а отже, не є «зібраними даними» в жодному сенсі:</p>
+  <ul>
+    <li><strong>Збережені фотографії.</strong> Зображення, знайдені через пошук, записуються до галереї вашого пристрою. Ми ніколи їх не завантажуємо, не читаємо, не індексуємо й не передаємо.</li>
+    <li><strong>Ваші налаштування.</strong> Мова інтерфейсу, рівень складності, розмір поля, баланс токенів і те, які підказки ви вже закрили, зберігаються в локальному сховищі додатка.</li>
+    <li><strong>Сам ігровий процес.</strong> Ігри повністю працюють офлайн. Кудись надсилається лише зведена статистика, описана в розділі 2.</li>
+  </ul>
+  <p>Додаток не запитує доступу до ваших контактів, повідомлень, календаря, мікрофона, камери, журналу дзвінків чи точного місцеположення.</p>
+
+  <h2 id="uk-third">4. Сторонні сервіси</h2>
+  <p>Додаток користується переліченими нижче зовнішніми сервісами. Кожен має власну політику конфіденційності, яка визначає, що саме ця компанія робить з отриманими даними.</p>
+  <ul>
+    <li><strong>Google AdMob</strong> — показує банерну та повноекранну рекламу, за рахунок якої існує додаток. Щодо отриманих рекламних даних Google діє як незалежний контролер. Див. <a href="https://policies.google.com/technologies/ads" rel="noopener">як Google використовує рекламні дані</a> та <a href="https://policies.google.com/privacy" rel="noopener">Політику конфіденційності Google</a>.</li>
+    <li><strong>Google Analytics for Firebase</strong> — аналітика використання. Див. <a href="https://firebase.google.com/support/privacy" rel="noopener">конфіденційність і безпеку Firebase</a>.</li>
+    <li><strong>Firebase Crashlytics</strong> — звіти про збої, обробляються за нашим дорученням.</li>
+    <li><strong>Firebase Realtime Database</strong> — зберігає ігрову статистику, описану в розділі 2, обробляється за нашим дорученням.</li>
+    <li><strong>Unsplash</strong> — пошук зображень. До Unsplash потрапляють ваші пошукові запити та ваша IP-адреса. Див. <a href="https://unsplash.com/privacy" rel="noopener">Політику конфіденційності Unsplash</a>.</li>
+  </ul>
+  <p>Ми не продаємо ваші дані й не передаємо їх нікому, крім перелічених вище сервісів.</p>
+
+  <h2 id="uk-ads">5. Реклама і ваш вибір</h2>
+  <p>Додаток безкоштовний і повністю фінансується рекламою. У ньому немає внутрішніх покупок і підписок. Токени заробляються грою, їх не можна купити.</p>
+  <p>Ви можете обмежити рекламне відстеження будь-коли з налаштувань пристрою, не видаляючи додаток:</p>
+  <ul>
+    <li><strong>Видалити або скинути рекламний ідентифікатор.</strong> На більшості пристроїв: <em>Налаштування → Конфіденційність → Реклама</em> (або <em>Налаштування → Google → Реклама</em>). Видалення ідентифікатора припиняє його передавання додаткам; скидання розриває зв'язок із вашою попередньою активністю.</li>
+    <li><strong>Вимкнути персоналізацію реклами</strong> на тому самому екрані. Реклама все одно показуватиметься, але добиратиметься не за вашими інтересами.</li>
+  </ul>
+
+  <!--
+    АБЗАЦ ПРО ЗГОДУ (UMP) — НЕ РОЗКОМЕНТОВУВАТИ, ПОКИ ФОРМА ЗГОДИ НЕ З'ЯВИТЬСЯ В ДОДАТКУ.
+    Коли User Messaging Platform буде інтегровано, а повідомлення опубліковано в AdMob,
+    приберіть маркери коментаря, щоб абзац став видимим.
+
+  <p>Якщо ви перебуваєте в Європейському економічному просторі, Великій Британії або Швейцарії, під час першого відкриття додаток покаже форму згоди із запитанням, чи погоджуєтеся ви на використання ваших даних для персоналізованої реклами. Ви можете повторно відкрити цю форму й змінити відповідь будь-коли в розділі <em>Налаштування → Параметри конфіденційності</em> всередині додатка.</p>
+  -->
+
+  <h2 id="uk-legal">6. Правові підстави (ЄЕЗ / Велика Британія)</h2>
+  <p>Якщо ви перебуваєте в Європейському економічному просторі або Великій Британії, ми спираємося на такі правові підстави за GDPR і UK GDPR:</p>
+  <ul>
+    <li><strong>Згода</strong> — для рекламних ідентифікаторів і персоналізованої реклами, де згода необхідна.</li>
+    <li><strong>Законні інтереси</strong> — для звітів про збої, безпеки, виявлення шахрайства й недійсного трафіку, а також базової аналітики, потрібної для роботи та вдосконалення додатка.</li>
+    <li><strong>Виконання запитаної вами послуги</strong> — для надсилання вашого пошукового запиту до Unsplash, коли ви самі шукаєте зображення.</li>
+  </ul>
+
+  <h2 id="uk-retention">7. Скільки ми зберігаємо дані</h2>
+  <ul>
+    <li><strong>Ігрова статистика</strong> в нашій базі зберігається, доки ви не попросите її видалити або доки запис не буде вилучено.</li>
+    <li><strong>Звіти про збої</strong> зберігаються у Firebase Crashlytics 90 днів — це стандартний строк Google.</li>
+    <li><strong>Дані аналітики</strong> зберігаються згідно зі строком, налаштованим для цього проєкту у Firebase, після чого Google їх видаляє.</li>
+    <li><strong>Рекламні дані</strong> зберігаються Google згідно з її власними правилами, описаними за посиланнями в розділі 4.</li>
+    <li><strong>Пошукові запити</strong> ми не зберігаємо взагалі. Вони надсилаються до Unsplash і обробляються за політикою Unsplash.</li>
+  </ul>
+
+  <h2 id="uk-rights">8. Ваші права і як видалити дані</h2>
+  <p>Оскільки в додатку немає акаунтів, ми не зберігаємо жодної інформації, яка ідентифікує вас особисто. Ваша ігрова статистика зберігається під випадковим ідентифікатором, описаним у розділі 2.</p>
+  <p><strong>Щоб видалити цей ідентифікатор із пристрою</strong>, очистіть дані додатка (<em>Налаштування → Додатки → Tic Tac Toe, Snake &amp; Tank → Сховище → Очистити дані</em>) або видаліть додаток. Під час наступної гри буде створено новий випадковий ідентифікатор.</p>
+  <p><strong>Щоб збережену копію було видалено також із нашої бази</strong>, напишіть нам на <a href="mailto:aectann101@gmail.com">aectann101@gmail.com</a>, і ми її вилучимо.</p>
+  <p>Залежно від країни проживання ви можете мати право на доступ, виправлення, видалення, обмеження обробки чи заперечення проти неї, а також на отримання копії ваших даних у придатному для перенесення форматі. Якщо ви перебуваєте в ЄЕЗ або Великій Британії, ви також маєте право подати скаргу до національного органу із захисту даних. Якщо ви мешканець Каліфорнії, ви маєте право знати, що збирається, вимагати видалення та відмовитися від передавання персональної інформації для міжконтекстної поведінкової реклами — найшвидший спосіб скористатися останнім правом описано в розділі 5.</p>
+  <p>Щоб скористатися будь-яким із цих прав, зверніться до нас за адресою вище. Ми відповімо протягом 30 днів.</p>
+
+  <h2 id="uk-children">9. Діти</h2>
+  <p>Додаток не призначений для дітей віком до 13 років, а в Європейському економічному просторі — до 16 років. Ми свідомо не збираємо їхні дані. Якщо ви вважаєте, що додатком користувалася дитина, і хочете вилучити пов'язані з цим дані, напишіть нам — ми їх видалимо.</p>
+
+  <h2 id="uk-security">10. Безпека</h2>
+  <p>Усі дані, що залишають додаток, передаються шифрованими з'єднаннями (HTTPS/TLS). Доступ до нашого проєкту Firebase має лише розробник. Жоден спосіб передавання чи зберігання не є абсолютно безпечним, але ми не зберігаємо імен, електронних адрес, паролів чи платіжних даних, що суттєво обмежує можливі наслідки витоку.</p>
+
+  <h2 id="uk-changes">11. Зміни в цій політиці</h2>
+  <p>Ми можемо оновлювати цю політику, коли змінюється додаток — наприклад, якщо буде інтегровано новий сервіс. Дата вгорі завжди відповідає чинній версії. Суттєві зміни також відображатимуться в розділі «Безпека даних» на сторінці в Google Play.</p>
+
+  <h2 id="uk-contact">12. Контакти</h2>
+  <p>Запитання, звернення чи виправлення: <a href="mailto:aectann101@gmail.com">aectann101@gmail.com</a></p>
+</div>
+
+</main>
+
+<footer>
+  <p data-lang="en">Tic Tac Toe, Snake &amp; Tank · <code>com.aectann.tictactoe</code> · This page loads no external fonts, scripts, analytics, or cookies.</p>
+  <p data-lang="uk">Tic Tac Toe, Snake &amp; Tank · <code>com.aectann.tictactoe</code> · Ця сторінка не завантажує зовнішніх шрифтів, скриптів, аналітики чи файлів cookie.</p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('[data-set-lang]');
+
+  function apply(lang, persist) {
+    var uk = lang === 'uk';
+    root.classList.toggle('lang-uk', uk);
+    root.lang = uk ? 'uk' : 'en';
+    document.title = uk
+      ? 'Політика конфіденційності — Tic Tac Toe, Snake & Tank'
+      : 'Privacy Policy — Tic Tac Toe, Snake & Tank';
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed', String(buttons[i].dataset.setLang === lang));
+    }
+    if (persist) {
+      try { localStorage.setItem('policy-lang', lang); } catch (e) {}
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        history.replaceState(null, '', url);
+      } catch (e) {}
+    }
+  }
+
+  function initial() {
+    var fromQuery = new URLSearchParams(window.location.search).get('lang');
+    if (fromQuery === 'uk' || fromQuery === 'en') return fromQuery;
+    var stored = null;
+    try { stored = localStorage.getItem('policy-lang'); } catch (e) {}
+    if (stored === 'uk' || stored === 'en') return stored;
+    var nav = (navigator.language || 'en').toLowerCase();
+    return nav.indexOf('uk') === 0 ? 'uk' : 'en';
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function () {
+      apply(this.dataset.setLang, true);
+    });
+  }
+
+  apply(initial(), false);
+})();
+</script>
+
+</body>
+</html>
